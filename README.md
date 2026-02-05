@@ -1,1 +1,19 @@
 # Modo-batata
+local P=game:GetService("Players")local R=game:GetService("RunService")local U=game:GetService("UserInputService")local L=game:GetService("Lighting")local S=game:GetService("StarterGui")local LP=P.LocalPlayer local PG=LP:WaitForChild("PlayerGui")local SG=Instance.new("ScreenGui")SG.Name="UltraPotato"SG.ResetOnSpawn=false SG.Parent=PG local F=Instance.new("Frame",SG)F.Size=UDim2.new(0,230,0,180)F.Position=UDim2.new(0.5,-115,0.5,-90)F.BackgroundColor3=Color3.fromRGB(35,35,35)F.BorderSizePixel=0 Instance.new("UICorner",F).CornerRadius=UDim.new(0,8)local T=Instance.new("TextLabel",F)T.Size=UDim2.new(1,0,0,30)T.Text="Ultra Potato 🥔"T.BackgroundColor3=Color3.fromRGB(20,20,20)T.TextColor3=Color3.new(1,1,1)T.Font=Enum.Font.SourceSansBold T.TextSize=18
+local function B(tx,y)local b=Instance.new("TextButton",F)b.Size=UDim2.new(1,-10,0,40)b.Position=UDim2.new(0,5,0,y)b.Text=tx b.BackgroundColor3=Color3.fromRGB(70,70,70)b.TextColor3=Color3.new(1,1,1)b.Font=Enum.Font.SourceSans b.TextSize=16 Instance.new("UICorner",b).CornerRadius=UDim.new(0,6)return b end
+local EB=B("ESP: Off",40)local FB=B("FPS Boost: Off",90)
+local EE=false local FE=false local ESP={}local OR={}
+local function N(t,m)pcall(function()S:SetCore("SendNotification",{Title=t,Text=m,Duration=3})end)end
+local function EN(p)if not LP.Team then return p~=LP end return p.Team~=LP.Team end
+local function CE(p)if ESP[p]or not p.Character or not EN(p)then return end local c=p.Character local h=c:FindFirstChild("Head")local r=c:FindFirstChild("HumanoidRootPart")if not h or not r then return end local hl=Instance.new("Highlight")hl.Adornee=c hl.Parent=SG hl.FillTransparency=1 hl.OutlineColor=Color3.fromRGB(255,0,0)local bb=Instance.new("BillboardGui")bb.Size=UDim2.new(0,120,0,22)bb.AlwaysOnTop=true bb.Adornee=h bb.Parent=SG local tx=Instance.new("TextLabel",bb)tx.Size=UDim2.new(1,0,1,0)tx.BackgroundTransparency=1 tx.TextColor3=Color3.new(1,1,1)tx.TextStrokeTransparency=0 tx.Font=Enum.Font.SourceSansBold tx.TextSize=14 ESP[p]={HL=hl,TXT=tx,ROOT=r}end
+local function CLR()for _,e in pairs(ESP)do if e.HL then e.HL:Destroy()end if e.TXT and e.TXT.Parent then e.TXT.Parent:Destroy()end end table.clear(ESP)end
+local function UP()CLR()if not EE then return end for _,p in ipairs(P:GetPlayers())do CE(p)end end
+P.PlayerAdded:Connect(function(p)p.CharacterAdded:Connect(function()if EE then task.wait(0.1)CE(p)end end)end)
+local tt=0
+R.Heartbeat:Connect(function(dt)if not EE then return end tt+=dt if tt<0.25 then return end tt=0 local c=LP.Character local r=c and c:FindFirstChild("HumanoidRootPart")if not r then return end for _,e in pairs(ESP)do if e.ROOT then e.TXT.Text=string.format("%.0f studs",(r.Position-e.ROOT.Position).Magnitude)end end end)
+local function EF()if FE then return end FE=true OR={}for _,o in ipairs(workspace:GetDescendants())do if LP.Character and o:IsDescendantOf(LP.Character)then continue end if o:IsA("BasePart")then OR[o]={o.Material,o.Color,o.Transparency}o.Material=Enum.Material.SmoothPlastic o.Color=Color3.fromRGB(170,170,170)o.Transparency=0 o.CastShadow=false elseif o:IsA("Decal")or o:IsA("Texture")then OR[o]={o.Transparency}o.Transparency=1 elseif o:IsA("ParticleEmitter")or o:IsA("Trail")then o.Enabled=false end end L.GlobalShadows=false L.Brightness=1 N("FPS Boost","Modo batata extremo 🥔")end
+local function DF()for o,v in pairs(OR)do if o and o.Parent then if o:IsA("BasePart")then o.Material=v[1]o.Color=v[2]o.Transparency=v[3]elseif o:IsA("Decal")or o:IsA("Texture")then o.Transparency=v[1]end end end OR={}FE=false end
+EB.MouseButton1Click:Connect(function()EE=not EE EB.Text="ESP: "..(EE and"On"or"Off")UP()end)
+FB.MouseButton1Click:Connect(function()if not FE then FB.Text="FPS Boost: On"EF()else FB.Text="FPS Boost: Off"DF()end end)
+U.InputBegan:Connect(function(i,g)if g then return end if i.KeyCode==Enum.KeyCode.F1 then F.Visible=not F.Visible end end)
+print("Ultra Potato carregado 🥔")
